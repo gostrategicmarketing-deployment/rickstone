@@ -210,6 +210,53 @@
         .placeholder-specs { display: block; font-size: 11px; opacity: 0.6; }
         .placeholder-desc { display: block; font-size: 10px; opacity: 0.4; font-style: italic; margin-top: 2px; }
 
+        /* Additional image placeholders throughout page */
+        .comparison-image-placeholder,
+        .setup-image-placeholder,
+        .results-image-placeholder,
+        .course-preview-placeholder {
+            max-width: 800px;
+            margin: 32px auto 0;
+            aspect-ratio: 2 / 1;
+            background: var(--light-stone);
+            border: 2px dashed var(--clay);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .comparison-image-placeholder .placeholder-content,
+        .setup-image-placeholder .placeholder-content,
+        .results-image-placeholder .placeholder-content,
+        .course-preview-placeholder .placeholder-content {
+            color: var(--text-secondary);
+        }
+
+        .comparison-image-placeholder .placeholder-label,
+        .setup-image-placeholder .placeholder-label,
+        .results-image-placeholder .placeholder-label,
+        .course-preview-placeholder .placeholder-label {
+            color: var(--sun-yellow);
+        }
+
+        .results-image-placeholder {
+            aspect-ratio: 7 / 5;
+        }
+
+        .course-preview-placeholder {
+            aspect-ratio: 7 / 4.5;
+        }
+
+        @media (min-width: 768px) {
+            .comparison-image-placeholder,
+            .setup-image-placeholder,
+            .results-image-placeholder,
+            .course-preview-placeholder {
+                margin-top: 48px;
+            }
+        }
+
         .hero h1 {
             color: var(--milk-white);
             font-size: 28px;
@@ -1051,6 +1098,14 @@
                 </div>
             </div>
         </div>
+
+        <div class="comparison-image-placeholder fade-up">
+            <div class="placeholder-content">
+                <span class="placeholder-label">Before/After Comparison Image</span>
+                <span class="placeholder-specs">800 × 400px</span>
+                <span class="placeholder-desc">Side-by-side: Leggy weak seedlings vs. Stocky healthy seedlings</span>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1087,6 +1142,14 @@
                     <h3>Harvest All Season</h3>
                     <p>Enjoy fresh produce all season long while saving $600+ compared to buying nursery starts.</p>
                 </div>
+            </div>
+        </div>
+
+        <div class="setup-image-placeholder fade-up">
+            <div class="placeholder-content">
+                <span class="placeholder-label">Seed Starting Setup Image</span>
+                <span class="placeholder-specs">700 × 400px</span>
+                <span class="placeholder-desc">Rick's simple DIY seed starting station with lights and trays</span>
             </div>
         </div>
     </div>
@@ -1147,6 +1210,14 @@
                 <p>Get stocky, healthy seedlings every single time.</p>
             </div>
         </div>
+
+        <div class="results-image-placeholder fade-up">
+            <div class="placeholder-content">
+                <span class="placeholder-label">Results/Harvest Image</span>
+                <span class="placeholder-specs">700 × 500px</span>
+                <span class="placeholder-desc">Abundant garden harvest or family harvesting fresh vegetables</span>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -1175,6 +1246,14 @@
                 <div class="inside-number">∞</div>
                 <div class="inside-label">Lifetime Access</div>
                 <div class="inside-detail">Watch as many times as you need, season after season</div>
+            </div>
+        </div>
+
+        <div class="course-preview-placeholder fade-up">
+            <div class="placeholder-content">
+                <span class="placeholder-label">Course Preview Image</span>
+                <span class="placeholder-specs">700 × 450px</span>
+                <span class="placeholder-desc">Video lesson screenshot or skill sheet preview</span>
             </div>
         </div>
     </div>
