@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#35383F">
+    <title>Indoor Seed Starting with Rick Stone | School of Traditional Skills</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IM+Fell+Great+Primer:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           CSS VARIABLES & BRAND TOKENS
+           ============================================ */
+        :root {
+            --charcoal: #35383F;
+            --charcoal-dark: #2a2d33;
+            --charcoal-light: #4a4d55;
+            --sun-yellow: #E9B242;
+            --sun-yellow-dark: #c99a35;
+            --sun-yellow-light: #f0c464;
+            --clay: #B5B5B5;
+            --light-stone: #F4F4F4;
+            --milk-white: #FFFFFF;
+            --text-primary: #35383F;
+            --text-secondary: #5a5d65;
+
+            /* Spacing scale */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 40px;
+            --space-xl: 60px;
+            --space-2xl: 80px;
+
+            /* Section padding - mobile first */
+            --section-py: 48px;
+            --section-px: 20px;
+
+            /* Safe area for notched phones */
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        @media (min-width: 768px) {
+            :root {
+                --section-py: 64px;
+                --section-px: 24px;
+            }
+        }
+
+        /* ============================================
+           RESET & BASE
+           ============================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Archivo', sans-serif;
+            background: var(--light-stone);
+            color: var(--text-primary);
+            line-height: 1.65;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        h1, h2, h3 {
+            font-family: 'IM Fell Great Primer', serif;
+            line-height: 1.25;
+            color: var(--charcoal);
+            font-weight: 400;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 var(--section-px);
+        }
+
+        /* Utility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0,0,0,0);
+            white-space: nowrap;
+        }
+
+        /* ============================================
+           CTA BUTTON — GLOBAL
+           ============================================ */
+        .cta-button {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            background: var(--sun-yellow);
+            color: var(--charcoal);
+            padding: 18px 32px 16px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+            border: none;
+            cursor: pointer;
+            font-family: 'Archivo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            min-height: 54px;
+            text-align: center;
+        }
+
+        .cta-button .cta-main { font-size: 16px; font-weight: 600; }
+        .cta-button .cta-sub { font-size: 12px; font-weight: 400; opacity: 0.8; margin-top: 3px; font-style: italic; }
+
+        .cta-button:hover {
+            background: var(--sun-yellow-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(233, 178, 66, 0.35);
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(233, 178, 66, 0.2);
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            background: var(--charcoal);
+            padding: 32px var(--section-px) 44px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 110%, rgba(233,178,66,0.1) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .hero-content { position: relative; z-index: 1; }
+
+        .credential-hero {
+            display: inline-block;
+            background: rgba(233,178,66,0.12);
+            color: var(--sun-yellow);
+            padding: 7px 16px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(233,178,66,0.25);
+            text-transform: uppercase;
+        }
+
+        .hero-image {
+            max-width: 700px;
+            margin: 0 auto 20px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+        }
+
+        /* Image placeholder */
+        .hero-image-placeholder {
+            max-width: 700px;
+            margin: 0 auto 20px;
+            aspect-ratio: 3 / 1;
+            background: rgba(255,255,255,0.06);
+            border: 2px dashed rgba(233,178,66,0.5);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (min-width: 768px) {
+            .hero-image-placeholder { aspect-ratio: 2 / 1; margin-bottom: 24px; }
+            .hero-image { margin-bottom: 24px; }
+        }
+
+        .placeholder-content { text-align: center; color: rgba(255,255,255,0.65); }
+        .placeholder-label { display: block; font-size: 12px; font-weight: 600; color: var(--sun-yellow); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+        .placeholder-specs { display: block; font-size: 11px; opacity: 0.6; }
+        .placeholder-desc { display: block; font-size: 10px; opacity: 0.4; font-style: italic; margin-top: 2px; }
+
+        .hero h1 {
+            color: var(--milk-white);
+            font-size: 28px;
+            margin-bottom: 16px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero h1 span { color: var(--sun-yellow); }
+
+        @media (min-width: 500px) {
+            .hero h1 { font-size: 34px; }
+        }
+        @media (min-width: 768px) {
+            .hero h1 { font-size: 42px; }
+            .hero { padding: 56px var(--section-px) 64px; }
+        }
+
+        .hero-specifics {
+            color: rgba(255,255,255,0.85);
+            font-size: 16px;
+            max-width: 520px;
+            margin: 0 auto 24px;
+            line-height: 1.6;
+        }
+
+        .hero-specifics strong { color: var(--sun-yellow); }
+
+        .guarantee-badge {
+            margin-top: 14px;
+            color: rgba(255,255,255,0.6);
+            font-size: 12px;
+        }
+
+        /* ============================================
+           PAIN SECTION
+           ============================================ */
+        .pain-section {
+            padding: var(--section-py) var(--section-px);
+            background: var(--milk-white);
+        }
+
+        .pain-section h2 {
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        @media (min-width: 768px) {
+            .pain-section h2 { font-size: 32px; }
+        }
+
+        .pain-bullets {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .pain-bullet {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .pain-icon {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            background: var(--light-stone);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            border: 2px solid var(--clay);
+        }
+
+        .pain-text strong {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 15px;
+        }
+
+        .pain-text span {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.55;
+        }
+
+        /* ============================================
+           TIMELINE SECTION (Optional)
+           ============================================ */
+        .timeline-section {
+            padding: var(--section-py) var(--section-px);
+            background: var(--light-stone);
+        }
+
+        .timeline-section h2 {
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        @media (min-width: 768px) {
+            .timeline-section h2 { font-size: 32px; margin-bottom: 40px; }
+        }
+
+        .timeline {
+            max-width: 520px;
+            margin: 0 auto;
+            position: relative;
+            padding-left: 36px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 18px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--sun-yellow);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 28px;
+            padding-left: 28px;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: -36px;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            background: var(--charcoal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--sun-yellow);
+            font-weight: 700;
+            font-size: 10px;
+            text-transform: uppercase;
+            z-index: 1;
+        }
+
+        @media (min-width: 768px) {
+            .timeline { padding-left: 44px; }
+            .timeline::before { left: 22px; }
+            .timeline-marker { left: -44px; width: 48px; height: 48px; font-size: 11px; }
+        }
+
+        .timeline-content h3 { font-size: 17px; margin-bottom: 4px; }
+        .timeline-content p { color: var(--text-secondary); font-size: 14px; line-height: 1.5; }
+
+        /* ============================================
+           INSTRUCTOR SECTION
+           ============================================ */
+        .instructor-section {
+            padding: var(--section-py) var(--section-px);
+            background: var(--milk-white);
+        }
+
+        .instructor-card {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--light-stone);
+            border-radius: 10px;
+            padding: 28px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            text-align: center;
+        }
+
+        @media (min-width: 640px) {
+            .instructor-card {
+                flex-direction: row;
+                text-align: left;
+                padding: 32px;
+                gap: 28px;
+            }
+        }
+
+        .instructor-image {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .instructor-image-placeholder {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: var(--charcoal);
+            border: 2px dashed rgba(233,178,66,0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .instructor-image-placeholder .placeholder-label { font-size: 9px; color: var(--sun-yellow); margin-bottom: 2px; }
+        .instructor-image-placeholder .placeholder-specs { font-size: 8px; color: rgba(255,255,255,0.5); }
+        .instructor-image-placeholder .placeholder-desc { font-size: 7px; color: rgba(255,255,255,0.4); }
+
+        @media (min-width: 640px) {
+            .instructor-image { width: 130px; height: 130px; }
+            .instructor-image-placeholder { width: 130px; height: 130px; }
+        }
+
+        .instructor-info h3 { font-size: 20px; margin-bottom: 10px; }
+        @media (min-width: 640px) { .instructor-info h3 { font-size: 22px; } }
+
+        .instructor-credentials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+            justify-content: center;
+        }
+
+        @media (min-width: 640px) {
+            .instructor-credentials { justify-content: flex-start; }
+        }
+
+        .credential-tag {
+            background: var(--sun-yellow);
+            color: var(--charcoal);
+            padding: 4px 10px;
+            font-size: 10px;
+            font-weight: 600;
+            border-radius: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .instructor-info > p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        .instructor-quote {
+            font-family: 'IM Fell Great Primer', serif;
+            font-style: italic;
+            color: var(--text-secondary);
+            border-left: 3px solid var(--sun-yellow);
+            padding-left: 14px;
+            margin-top: 14px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* ============================================
+           BENEFITS SECTION
+           ============================================ */
+        .benefits-section {
+            padding: var(--section-py) var(--section-px);
+            background: var(--charcoal);
+            color: var(--milk-white);
+        }
+
+        .benefits-section h2 {
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 32px;
+            color: var(--milk-white);
+        }
+
+        @media (min-width: 768px) {
+            .benefits-section h2 { font-size: 32px; margin-bottom: 40px; }
+        }
+
+        .benefits-grid {
+            display: grid;
+            gap: 14px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 560px) {
+            .benefits-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        }
+
+        .benefit-card {
+            background: rgba(255,255,255,0.05);
+            padding: 22px;
+            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .benefit-card h3 {
+            color: var(--sun-yellow);
+            font-size: 16px;
+            margin-bottom: 6px;
+            font-family: 'Archivo', sans-serif;
+            font-weight: 600;
+        }
+
+        .benefit-card p { opacity: 0.85; font-size: 14px; line-height: 1.5; }
+
+        /* ============================================
+           WHAT'S INSIDE SECTION
+           ============================================ */
+        .whats-inside {
+            padding: var(--section-py) var(--section-px);
+            background: var(--light-stone);
+        }
+
+        .whats-inside h2 {
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        @media (min-width: 768px) {
+            .whats-inside h2 { font-size: 32px; margin-bottom: 40px; }
+        }
+
+        .inside-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 560px) {
+            .inside-grid { gap: 16px; }
+        }
+
+        .inside-item {
+            background: var(--milk-white);
+            padding: 20px 16px;
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .inside-number {
+            font-family: 'IM Fell Great Primer', serif;
+            font-size: 30px;
+            color: var(--charcoal);
+        }
+
+        @media (min-width: 560px) {
+            .inside-number { font-size: 36px; }
+        }
+
+        .inside-label {
+            font-size: 11px;
+            color: var(--sun-yellow);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .inside-detail { font-size: 13px; color: var(--text-secondary); line-height: 1.45; }
+
+        /* ============================================
+           PROOF / TESTIMONIALS SECTION
+           ============================================ */
+        .proof-section {
+            padding: var(--section-py) var(--section-px);
+            background: var(--milk-white);
+        }
+
+        .proof-section h2 {
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        @media (min-width: 768px) {
+            .proof-section h2 { font-size: 32px; }
+        }
+
+        .proof-intro {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            font-size: 15px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            gap: 14px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .testimonial {
+            background: var(--light-stone);
+            padding: 22px;
+            border-radius: 6px;
+            border-left: 4px solid var(--sun-yellow);
+        }
+
+        .testimonial p {
+            font-family: 'IM Fell Great Primer', serif;
+            font-style: italic;
+            margin-bottom: 10px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .testimonial-source { font-weight: 600; color: var(--charcoal); font-size: 13px; }
+
+        /* Stats */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 36px;
+            border-top: 1px solid var(--clay);
+        }
+
+        .stat-item strong {
+            display: block;
+            font-size: 26px;
+            color: var(--charcoal);
+            font-family: 'IM Fell Great Primer', serif;
+        }
+
+        @media (min-width: 560px) {
+            .stat-item strong { font-size: 34px; }
+        }
+
+        .stat-item span {
+            font-size: 10px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        /* ============================================
+           OFFER / PRICE SECTION
+           ============================================ */
+        .offer-section {
+            padding: var(--section-py) var(--section-px);
+            background: var(--light-stone);
+        }
+
+        .offer-section h2 {
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .offer-section h2 { font-size: 32px; }
+        }
+
+        .offer-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            font-size: 15px;
+        }
+
+        .price-box {
+            max-width: 520px;
+            margin: 0 auto;
+            background: var(--charcoal);
+            border-radius: 10px;
+            padding: 28px 22px;
+            text-align: center;
+            color: var(--milk-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (min-width: 560px) {
+            .price-box { padding: 36px 32px; }
+        }
+
+        .price-box::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -40%;
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(circle, rgba(233,178,66,0.1) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .price-box-content { position: relative; z-index: 1; }
+
+        .value-title {
+            font-family: 'IM Fell Great Primer', serif;
+            font-size: 19px;
+            color: var(--sun-yellow);
+            margin-bottom: 18px;
+        }
+
+        .included-list { text-align: left; list-style: none; margin-bottom: 0; }
+
+        .included-list li {
+            padding: 7px 0 7px 28px;
+            position: relative;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .included-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--sun-yellow);
+            font-weight: 700;
+        }
+
+        .price-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.12);
+            margin: 22px 0;
+        }
+
+        .price-original {
+            font-size: 22px;
+            text-decoration: line-through;
+            opacity: 0.45;
+            margin-right: 10px;
+        }
+
+        .price-amount {
+            font-family: 'IM Fell Great Primer', serif;
+            font-size: 38px;
+            color: var(--sun-yellow);
+        }
+
+        @media (min-width: 560px) {
+            .price-amount { font-size: 44px; }
+        }
+
+        .save-note {
+            font-size: 14px;
+            color: var(--sun-yellow);
+            font-weight: 600;
+            margin: 6px 0 0;
+        }
+
+        .price-description {
+            opacity: 0.65;
+            margin: 10px 0 0;
+            font-size: 13px;
+        }
+
+        /* Email form in pricing box */
+        .email-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        @media (min-width: 560px) {
+            .email-form {
+                flex-direction: row;
+                gap: 10px;
+            }
+        }
+
+        .email-input {
+            flex: 1;
+            padding: 14px 16px;
+            font-size: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.08);
+            color: var(--milk-white);
+            border-radius: 4px;
+            font-family: 'Archivo', sans-serif;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .email-input::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+
+        .email-input:focus {
+            outline: none;
+            border-color: var(--sun-yellow);
+            background: rgba(255,255,255,0.12);
+        }
+
+        .email-cta {
+            width: 100%;
+            white-space: nowrap;
+        }
+
+        @media (min-width: 560px) {
+            .email-cta {
+                width: auto;
+                flex-shrink: 0;
+            }
+        }
+
+        .form-disclaimer {
+            font-size: 12px;
+            opacity: 0.6;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        /* ============================================
+           GUARANTEE SECTION
+           ============================================ */
+        .guarantee-section {
+            padding: var(--section-py) var(--section-px);
+            background: var(--milk-white);
+        }
+
+        .guarantee-box {
+            max-width: 650px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            text-align: center;
+        }
+
+        @media (min-width: 600px) {
+            .guarantee-box { flex-direction: row; text-align: left; gap: 28px; }
+        }
+
+        .guarantee-badge-large {
+            width: 100px;
+            height: 100px;
+            background: var(--sun-yellow);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--charcoal);
+            flex-shrink: 0;
+        }
+
+        .guarantee-badge-large span:first-child {
+            font-family: 'IM Fell Great Primer', serif;
+            font-size: 28px;
+            line-height: 1;
+        }
+
+        .guarantee-badge-large span:last-child {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 600;
+        }
+
+        .guarantee-content h3 { font-size: 20px; margin-bottom: 8px; }
+        @media (min-width: 768px) { .guarantee-content h3 { font-size: 22px; } }
+        .guarantee-content p { color: var(--text-secondary); font-size: 14px; line-height: 1.55; }
+
+        /* ============================================
+           FAQ SECTION
+           ============================================ */
+        .faq-section {
+            padding: var(--section-py) var(--section-px);
+            background: var(--light-stone);
+        }
+
+        .faq-section h2 {
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        @media (min-width: 768px) {
+            .faq-section h2 { font-size: 32px; margin-bottom: 40px; }
+        }
+
+        .faq-grid { max-width: 700px; margin: 0 auto; }
+
+        .faq-item {
+            background: var(--milk-white);
+            margin-bottom: 10px;
+            border-radius: 6px;
+            padding: 18px 20px;
+        }
+
+        .faq-q { font-weight: 600; color: var(--charcoal); margin-bottom: 6px; font-size: 15px; }
+        .faq-a { color: var(--text-secondary); font-size: 14px; line-height: 1.55; }
+
+        /* ============================================
+           FINAL CTA
+           ============================================ */
+        .final-cta {
+            padding: var(--section-py) var(--section-px);
+            background: var(--charcoal);
+            text-align: center;
+            color: var(--milk-white);
+            padding-bottom: calc(var(--section-py) + 20px);
+        }
+
+        .final-cta h2 {
+            font-size: 24px;
+            margin-bottom: 14px;
+            color: var(--milk-white);
+        }
+
+        @media (min-width: 768px) {
+            .final-cta h2 { font-size: 36px; }
+        }
+
+        .final-cta p {
+            opacity: 0.85;
+            max-width: 500px;
+            margin: 0 auto 24px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           PS SECTION
+           ============================================ */
+        .ps-section {
+            padding: 40px var(--section-px);
+            background: var(--light-stone);
+        }
+
+        .ps-content { max-width: 650px; margin: 0 auto; }
+
+        .ps-item {
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.55;
+        }
+
+        .ps-item strong { color: var(--charcoal); }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            padding: 24px var(--section-px) calc(24px + var(--safe-bottom));
+            background: var(--charcoal);
+            color: rgba(255,255,255,0.55);
+            text-align: center;
+            font-size: 12px;
+        }
+
+        footer a {
+            color: var(--sun-yellow);
+            text-decoration: none;
+        }
+
+        footer a:hover { text-decoration: underline; }
+
+        /* ============================================
+           FADE-IN ANIMATIONS
+           ============================================ */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .fade-up { opacity: 1; transform: none; transition: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+    <div class="hero-content container">
+        <div class="hero-image-placeholder">
+            <div class="placeholder-content">
+                <span class="placeholder-label">Hero Image</span>
+                <span class="placeholder-specs">1200 × 600px</span>
+                <span class="placeholder-desc">Thriving raised bed garden or seed trays</span>
+            </div>
+        </div>
+
+        <h1>Turn $600 in Nursery Bills Into <span>$3 Worth of Seeds</span></h1>
+
+        <p class="hero-specifics">Rick Stone's proven system shows you exactly how to start hundreds of healthy plants indoors — for pennies on the dollar. <strong>No guesswork. No expensive mistakes.</strong> Just thriving seedlings, every time.</p>
+
+        <a href="#purchase" class="cta-button">
+            <span class="cta-main">Save $65.67 on This Class</span>
+            <span class="cta-sub">Grab your coupon code, just enter your email</span>
+        </a>
+        <div class="guarantee-badge">✓ 30-Day Money-Back Guarantee · No Questions Asked</div>
+    </div>
+</section>
+
+<!-- ==================== PAIN ==================== -->
+<section class="pain-section">
+    <div class="container">
+        <h2 class="fade-up">If You've Tried to Start Seeds and Failed, You're Not Alone</h2>
+
+        <div class="pain-bullets">
+            <div class="pain-bullet fade-up">
+                <div class="pain-icon">📱</div>
+                <div class="pain-text">
+                    <strong>"YouTube is chaos, not a curriculum"</strong>
+                    <span>10,000 hours of videos from strangers you can't trust. No step-by-step system. Just bits and pieces that don't fit together.</span>
+                </div>
+            </div>
+
+            <div class="pain-bullet fade-up">
+                <div class="pain-icon">💸</div>
+                <div class="pain-text">
+                    <strong>"Trial and error is expensive"</strong>
+                    <span>Wrong soil mix? $30 wasted. Seeds planted too early? $15 down the drain. Weak grow lights? Another $50 and leggy seedlings.</span>
+                </div>
+            </div>
+
+            <div class="pain-bullet fade-up">
+                <div class="pain-icon">❌</div>
+                <div class="pain-text">
+                    <strong>"You're missing critical steps"</strong>
+                    <span>Like the 7-day hardening-off schedule that prevents transplant shock. Or the exact soil temperature for germination.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== TIMELINE SECTION ==================== -->
+<section class="timeline-section">
+    <div class="container">
+        <h2 class="fade-up">Your Realistic Path to Fresh Food</h2>
+
+        <div class="timeline fade-up">
+            <div class="timeline-item">
+                <div class="timeline-marker">Wk 1</div>
+                <div class="timeline-content">
+                    <h3>Get Your Supplies</h3>
+                    <p>Watch lessons 1-3, grab supplies from the checklist, and set up your seed-starting station.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-marker">Wk 2</div>
+                <div class="timeline-content">
+                    <h3>Start Your Seeds</h3>
+                    <p>Learn the soil formula, set up your lights, and get your first seeds started indoors.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-marker">Wk 6‑8</div>
+                <div class="timeline-content">
+                    <h3>Transplant Outside</h3>
+                    <p>Follow Rick's hardening-off schedule and plant your healthy seedlings in the garden.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-marker">Season</div>
+                <div class="timeline-content">
+                    <h3>Harvest All Season</h3>
+                    <p>Enjoy fresh produce all season long while saving $600+ compared to buying nursery starts.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== INSTRUCTOR ==================== -->
+<section class="instructor-section">
+    <div class="container">
+        <div class="instructor-card fade-up">
+            <div class="instructor-image-placeholder">
+                <span class="placeholder-label">Rick Stone Photo</span>
+                <span class="placeholder-specs">260 × 260px</span>
+                <span class="placeholder-desc">In garden or teaching</span>
+            </div>
+            <div class="instructor-info">
+                <h3>Your Instructor: Rick Stone</h3>
+                <div class="instructor-credentials">
+                    <span class="credential-tag">20+ Years Growing Food</span>
+                    <span class="credential-tag">Stoney Acres Gardening</span>
+                    <span class="credential-tag">Grows 90% of Food</span>
+                </div>
+                <p>Rick Stone doesn't teach theory from a studio. He teaches what works—right there in the trenches, with soil under his fingernails.</p>
+                <p>For the past 20 years, he's started every single plant indoors using the exact system he teaches in this course.</p>
+                <p class="instructor-quote">"I've perfected this by removing every variable. No guesswork. No expensive mistakes. Just a proven, step-by-step process that works every single time."</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== BENEFITS ==================== -->
+<section class="benefits-section">
+    <div class="container">
+        <h2 class="fade-up">What You'll Be Able to Do After This Class</h2>
+
+        <div class="benefits-grid">
+            <div class="benefit-card fade-up">
+                <h3>Save $600+ Every Season</h3>
+                <p>Start 200+ plants for under $20. Never waste money on overpriced nursery starts again.</p>
+            </div>
+            <div class="benefit-card fade-up">
+                <h3>Grow Rare Varieties</h3>
+                <p>Access 1,000+ heirloom varieties nurseries don't carry.</p>
+            </div>
+            <div class="benefit-card fade-up">
+                <h3>Control What Goes In</h3>
+                <p>Know exactly what's in your soil and what goes into your family's bodies.</p>
+            </div>
+            <div class="benefit-card fade-up">
+                <h3>Use Tiny Spaces</h3>
+                <p>Convert 10 square feet into a thriving mini greenhouse.</p>
+            </div>
+            <div class="benefit-card fade-up">
+                <h3>Get 6-8 Week Jump</h3>
+                <p>Start harvesting while neighbors are just planting.</p>
+            </div>
+            <div class="benefit-card fade-up">
+                <h3>Never Fail Again</h3>
+                <p>Get stocky, healthy seedlings every single time.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== WHAT'S INSIDE ==================== -->
+<section class="whats-inside" id="curriculum">
+    <div class="container">
+        <h2 class="fade-up">Everything Included in Your Class</h2>
+
+        <div class="inside-grid fade-up">
+            <div class="inside-item">
+                <div class="inside-number">21</div>
+                <div class="inside-label">Video Lessons</div>
+                <div class="inside-detail">Complete step-by-step system from supplies to harvest</div>
+            </div>
+            <div class="inside-item">
+                <div class="inside-number">3+</div>
+                <div class="inside-label">Hours of Instruction</div>
+                <div class="inside-detail">Plus 11 bonus FAQ videos answering every question</div>
+            </div>
+            <div class="inside-item">
+                <div class="inside-number">67</div>
+                <div class="inside-label">Page Skill Sheet</div>
+                <div class="inside-detail">Photos, diagrams, charts, and quick-reference guides</div>
+            </div>
+            <div class="inside-item">
+                <div class="inside-number">∞</div>
+                <div class="inside-label">Lifetime Access</div>
+                <div class="inside-detail">Watch as many times as you need, season after season</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== PROOF ==================== -->
+<section class="proof-section">
+    <div class="container">
+        <h2 class="fade-up">What Members Say About School of Traditional Skills</h2>
+        <p class="proof-intro fade-up">Here's what students are saying about this class:</p>
+
+        <div class="testimonial-grid fade-up">
+            <div class="testimonial">
+                <p>"I started tomato plants for the first time using your red solo cup method. So far so good."</p>
+                <span class="testimonial-source">— School of Traditional Skills Member</span>
+            </div>
+            <div class="testimonial">
+                <p>"The best part is once you sign up, you have access to all classes!"</p>
+                <span class="testimonial-source">— App Store Review</span>
+            </div>
+            <div class="testimonial">
+                <p>"Finally organized information. No more YouTube rabbit holes. Everything in one place with step-by-step clarity."</p>
+                <span class="testimonial-source">— School of Traditional Skills Member</span>
+            </div>
+        </div>
+
+        <div class="stats-row fade-up">
+            <div class="stat-item">
+                <strong>11K+</strong>
+                <span>Students Enrolled</span>
+            </div>
+            <div class="stat-item">
+                <strong>90%</strong>
+                <span>Would Recommend</span>
+            </div>
+            <div class="stat-item">
+                <strong>4.8</strong>
+                <span>Star Rating</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== OFFER ==================== -->
+<section class="offer-section" id="purchase">
+    <div class="container">
+        <h2 class="fade-up">Get Complete Access Today</h2>
+        <p class="offer-subtitle fade-up">One payment. Lifetime access. No subscription.</p>
+
+        <div class="price-box fade-up">
+            <div class="price-box-content">
+                <div class="value-stack">
+                    <h3 class="value-title">Here's What You're Getting:</h3>
+                    <ul class="included-list">
+                        <li>21 video lessons (3+ hours)</li>
+                        <li>67-page printable Skill Sheet</li>
+                        <li>11 bonus FAQ videos</li>
+                        <li>Master charts for seed starting & timing</li>
+                        <li>30-day money-back guarantee</li>
+                    </ul>
+                </div>
+
+                <div class="price-divider"></div>
+
+                <div class="price-header">
+                    <span class="price-line">
+                        <span class="price-original">$199</span>
+                        <span class="price-amount">$133.33</span>
+                    </span>
+                    <p class="save-note">Save $65.67 today</p>
+                </div>
+
+                <p class="price-description">One-time payment · Instant access · Keep forever</p>
+
+                <div class="price-divider"></div>
+
+                <div class="email-form">
+                    <input type="email" class="email-input" placeholder="Enter your email address" required>
+                    <button class="cta-button email-cta">
+                        <span class="cta-main">Unlock My Discount →</span>
+                    </button>
+                </div>
+                
+                <p class="form-disclaimer">🔒 Enter your email to claim this discount</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== GUARANTEE ==================== -->
+<section class="guarantee-section">
+    <div class="container">
+        <div class="guarantee-box fade-up">
+            <div class="guarantee-badge-large">
+                <span>30</span>
+                <span>Day Guarantee</span>
+            </div>
+            <div class="guarantee-content">
+                <h3>"See It to Believe It" Guarantee</h3>
+                <p>You have a full 30 days to watch every lesson, download the Skill Sheet, and decide if this is right for you.</p>
+                <p style="margin-top: 10px;">If it's not what we promised, email us and we'll return your money. No questions asked.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<section class="faq-section">
+    <div class="container">
+        <h2 class="fade-up">Quick Answers</h2>
+
+        <div class="faq-grid">
+            <div class="faq-item fade-up">
+                <div class="faq-q">"Why pay when I can find this for free on YouTube?"</div>
+                <div class="faq-a">The <em>information</em> is out there... but a <strong>system</strong> isn't. You're investing in time saved (200+ hours), accelerated mastery (20 years distilled into 3 hours), and confidence.</div>
+            </div>
+            <div class="faq-item fade-up">
+                <div class="faq-q">"I'm too overwhelmed. I don't have time."</div>
+                <div class="faq-a">This is designed for overwhelmed people. Bite-sized lessons (10-12 minutes). Self-paced. Learn on your phone during lunch.</div>
+            </div>
+            <div class="faq-item fade-up">
+                <div class="faq-q">"Do I need a lot of space or expensive equipment?"</div>
+                <div class="faq-a">Absolutely not! Rick shows you how to start hundreds of seedlings in just 10 square feet. His DIY setup costs under $20.</div>
+            </div>
+            <div class="faq-item fade-up">
+                <div class="faq-q">"I'm a complete beginner. Will this work?"</div>
+                <div class="faq-a">YES! Rick assumes zero knowledge and walks you through every step with up-close camera angles.</div>
+            </div>
+            <div class="faq-item fade-up">
+                <div class="faq-q">"What if I've tried and failed before?"</div>
+                <div class="faq-a">Perfect—that's who this is for! Rick addresses all common mistakes. This time will be different.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== FINAL CTA ==================== -->
+<section class="final-cta">
+    <div class="container">
+        <h2 class="fade-up">Stop Researching. Start Growing.</h2>
+        <p class="fade-up">Every week spent watching random YouTube videos is another week without fresh food on your table. Get the organized, step-by-step system you need to actually start.</p>
+
+        <a href="#purchase" class="cta-button fade-up">
+            <span class="cta-main">Save $65.67 on This Class</span>
+            <span class="cta-sub">Grab your coupon code, just enter your email</span>
+        </a>
+        <div class="guarantee-badge fade-up" style="margin-top: 15px;">✓ 30-Day Guarantee · Lifetime Access</div>
+    </div>
+</section>
+
+<!-- ==================== PS ==================== -->
+<section class="ps-section">
+    <div class="ps-content">
+        <div class="ps-item">
+            <strong>P.S.</strong> This $199 investment gives you a skill you'll use for the rest of your life. Even a small seed-starting setup can save you $600+ every single season.
+        </div>
+        <div class="ps-item">
+            <strong>P.P.S.</strong> Still deciding? You have 30 full days to try everything. Watch the videos, download the Skill Sheet, even start building. If it's not for you, email for a refund. You risk nothing.
+        </div>
+    </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+    <p>© 2026 School of Traditional Skills | <a href="/privacy-policy/">Privacy Policy</a> | <a href="/legal-terms/">Terms</a></p>
+</footer>
+
+<!-- ==================== SCRIPTS ==================== -->
+<script>
+(function() {
+    // Intersection Observer for fade-in animations
+    const fadeEls = document.querySelectorAll('.fade-up');
+    if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(function(entries) {
+            entries.forEach(function(e) {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    obs.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        fadeEls.forEach(function(el) { obs.observe(el); });
+    } else {
+        fadeEls.forEach(function(el) { el.classList.add('visible'); });
+    }
+})();
+</script>
+
+</body>
+</html>
